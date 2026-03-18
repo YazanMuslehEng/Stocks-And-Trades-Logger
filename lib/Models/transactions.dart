@@ -42,7 +42,7 @@ class Transactions extends ChangeNotifier {
             stockId: stockId,
             name: stockName,
             currency: Currency.sar,
-            totalQuantity: quantity,
+            quantity: quantity,
             singleShareNetAmount: price,
             opType: isBuy ? TransactionType.buy : TransactionType.sell,
             opDate: baseDate.add(Duration(days: globalId)), // unique date

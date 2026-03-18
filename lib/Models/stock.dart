@@ -13,7 +13,7 @@ class Stock {
   int id ;
   String name;
   String stockId;
-  int totalQuantity;
+  int quantity;
   double singleShareNetAmount;
   TransactionType opType;
   Currency currency;
@@ -23,7 +23,7 @@ class Stock {
     required this.id ,
     required this.name,
     required this.stockId,
-    required this.totalQuantity,
+    required this.quantity,
     required this.singleShareNetAmount , 
     required this.opType,
     required this.currency,

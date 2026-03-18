@@ -2,17 +2,17 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:logger_stck/Models/stock.dart';
-import 'package:logger_stck/Pages/add_edit_transaction.dart';
+import 'package:logger_stck/Pages/add_edit_trades_page.dart';
 
-class OperationWidget extends StatefulWidget {
+class AddEditWidget extends StatefulWidget {
   final Stock stock;
-  const OperationWidget({super.key,  required  this.stock});
+  const AddEditWidget({super.key,  required  this.stock});
 
   @override
-  State<OperationWidget> createState() => _OperationWidgetState();
+  State<AddEditWidget> createState() => _AddEditWidgetState();
 }
 
-class _OperationWidgetState extends State<OperationWidget> {
+class _AddEditWidgetState extends State<AddEditWidget> {
   @override
   Widget build(BuildContext context) {
     return Stack(

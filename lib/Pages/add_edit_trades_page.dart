@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:logger_stck/Models/stock.dart';
 import 'package:logger_stck/Models/transactions.dart';
+import 'package:logger_stck/Pages/main_page.dart';
 
 import 'package:provider/provider.dart';
+
+
+//TODO : Fix the saving of empty trades , the validator must validate all then saving is possible.
+
 
 class AddOrEditTransactions extends StatefulWidget {
   final Stock? stock;
@@ -49,7 +54,7 @@ class _AddOrEditTransactionsState extends State<AddOrEditTransactions> {
   };
 
   String getTotalValue() {
-    double totalorder = stock.singleShareNetAmount * stock.totalQuantity;
+    double totalorder = stock.singleShareNetAmount * stock.quantity;
 
     return totalorder.toStringAsFixed(2);
   }
@@ -113,7 +118,7 @@ class _AddOrEditTransactionsState extends State<AddOrEditTransactions> {
     ).addnewTransaction(stock).whenComplete(() {
       Future.delayed(Duration(milliseconds: 500));
       if (context.mounted) {
-        Navigator.popAndPushNamed(context, '/homepage');
+        Navigator.pushNamed(context, MainPage.routeName);
       }
     });
   }
@@ -129,13 +134,13 @@ class _AddOrEditTransactionsState extends State<AddOrEditTransactions> {
           id: 0,
           name: '',
           stockId: '',
-          totalQuantity: 0,
+          quantity: 0,
           singleShareNetAmount: 0.0,
         );
 
     if (widget.isEditingStock) {
       nameTextEditingController.text = stock.name;
-      stockTotalQntyTextEditingController.text = stock.totalQuantity.toString();
+      stockTotalQntyTextEditingController.text = stock.quantity.toString();
       stockPerShareCostTextEditingController.text =
           stock.singleShareNetAmount.toString();
       stockIDTextEditingController.text = stock.stockId;
@@ -244,7 +249,7 @@ class _AddOrEditTransactionsState extends State<AddOrEditTransactions> {
             id: 0,
             name: nameTextEditingController.text.trim(),
             stockId: stockIDTextEditingController.text.trim(),
-            totalQuantity: intParser(
+            quantity: intParser(
               stockTotalQntyTextEditingController.text.trim(),
             ),
             singleShareNetAmount: doubleParser(
@@ -523,7 +528,7 @@ class _AddOrEditTransactionsState extends State<AddOrEditTransactions> {
                                       stockId:
                                           stockIDTextEditingController.text
                                               .trim(),
-                                      totalQuantity:
+                                      quantity:
                                           int.tryParse(
                                             stockTotalQntyTextEditingController
                                                 .text

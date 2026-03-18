@@ -7,6 +7,7 @@ class StockSummary {
   final int totalStocksSold;
   final double totalBoughtAmmount;
   final double totalSoldAmmount;
+  final List<Stock> tradesList;
   final Currency currency;
 
   StockSummary({
@@ -17,5 +18,6 @@ class StockSummary {
     required this.totalStocksSold,
     required this.stockId,
     required this.stockName,
+    required this.tradesList,
   });
 }

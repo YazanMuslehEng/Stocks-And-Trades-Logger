@@ -64,7 +64,7 @@ class TransactionsDataBase {
   Future<void> addNewtransactionToDataBase(Stock stk) async {
     final Map<String, dynamic> mappedStock = {
       'name': stk.name,
-      'totalQuantity': stk.totalQuantity,
+      'totalQuantity': stk.quantity,
       'singleShareNetAmount': stk.singleShareNetAmount,
       'opType': stk.opType == TransactionType.buy ? 'buy' : 'sell',
       'currency': mapCurrency(stk.currency),
@@ -78,7 +78,7 @@ class TransactionsDataBase {
   Future<void> updateTransaction(Stock stk) async {
     final Map<String, dynamic> mappedStock = {
       'name': stk.name,
-      'totalQuantity': stk.totalQuantity,
+      'totalQuantity': stk.quantity,
       'singleShareNetAmount': stk.singleShareNetAmount,
       'opType': stk.opType == TransactionType.buy ? 'buy' : 'sell',
       'currency': mapCurrency(stk.currency),
@@ -109,7 +109,7 @@ class TransactionsDataBase {
         Stock(
           id: listOfTransactions[index]['id'],
           name: listOfTransactions[index]['name'],
-          totalQuantity: listOfTransactions[index]['totalQuantity'],
+          quantity: listOfTransactions[index]['totalQuantity'],
           singleShareNetAmount:
               listOfTransactions[index]['singleShareNetAmount'],
           opType:
